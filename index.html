@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UCKAR - Unión de Comunidades Kichwas Amarun Rumi, promoviendo la autonomía, cultura y sostenibilidad en la Amazonía ecuatoriana.">
+  <meta name="keywords" content="UCKAR, Kichwa, Amazonía, cultura indígena, sostenibilidad, derechos colectivos">
+  <meta name="Paul" content="UCKAR">
+  <title>index.html</title>
+  <style>
+    :root {
+      --verde-selva: #228B22;
+      --marron-tierra: #8B4513;
+      --azul-rio: #4682B4;
+      --blanco: #FFFFFF;
+      --amarillo-vital: #FFD700;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--blanco);
+      color: var(--marron-tierra);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--verde-selva);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      margin-right: 1rem;
+    }
+
+    .logo h1 {
+      color: var(--blanco);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--amarillo-vital);
+    }
+
+    .lang-selector {
+      color: var(--blanco);
+      background: none;
+      border: 1px solid var(--blanco);
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(72, 72, 72, 0.5), rgba(64, 64, 64, 0.5)), 
+            url('images/fondo1.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--blanco);
+      position: relative;
+      scroll-margin-top: 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero button {
+      background: var(--amarillo-vital);
+      color: var(--marron-tierra);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      transform: translateY(-5px);
+      background: #e6c200;
+    }
+
+    .highlights {
+      padding: 4rem 2rem;
+      background: var(--blanco);
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+
+    .highlights h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: var(--verde-selva);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--azul-rio);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 200px;
+      height: 200px;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      color: var(--marron-tierra);
+      margin-bottom: 1rem;
+    }
+
+    .testimonials {
+      padding: 4rem 2rem;
+      background: var(--azul-rio);
+      color: var(--blanco);
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+
+    .testimonials h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 10px;
+    }
+
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    footer {
+      background: var(--verde-selva);
+      color: var(--blanco);
+      padding: 2rem;
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+
+    footer .contact-info {
+      margin-bottom: 1rem;
+    }
+
+    footer .social-links a {
+      color: var(--blanco);
+      margin: 0 1rem;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    footer .social-links a:hover {
+      color: var(--amarillo-vital);
+    }
+
+    footer .map {
+      margin-top: 2rem;
+      max-width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--verde-selva);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 99;
+      border: 2px solid white;
+    }
+
+    .back-to-top:hover {
+      background: var(--amarillo-vital);
+      color: var(--marron-tierra);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .hero {
+        scroll-margin-top: 140px;
+      }
+      
+      .highlights, .testimonials, footer {
+        scroll-margin-top: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.jpg" alt="Logo de UCKAR: Río y plumas kichwas">
+      <h1>UCKAR</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#mision">Misión</a></li>
+        <!--
+        <li><a href="#comunidad">Comunidad</a></li>-->
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <select class="lang-selector" aria-label="Seleccionar idioma">
+      <option value="es">Español</option>
+      <option value="ki">Kichwa</option>
+    </select>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h2>Autonomía, Cultura y Sostenibilidad</h2>
+      <p>UCKAR impulsa la autonomía de las comunidades kichwas, preservando su identidad cultural y promoviendo un desarrollo sostenible en la Amazonía ecuatoriana.</p>
+      <button onclick="location.href='#mision'">Conoce Nuestra Misión</button>
+    </div>
+  </section>
+
+  <section id="mision" class="highlights">
+    <h2>Nuestra Misión en Acción</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="images/img1.jpg" alt="Ícono de hoja representando sostenibilidad">
+        <h3>Desarrollo Sostenible</h3>
+        <p>Promovemos prácticas que preservan los recursos naturales para las generaciones futuras.</p>
+        <button onclick="location.href='#contacto'">Contactar</button>
+      </div>
+      <div class="card">
+        <img src="images/img2.jpg" alt="Ícono de manos unidas representando unidad">
+        <h3>Unidad Intercultural</h3>
+        <p>Fomentamos la cooperación entre comunidades e instituciones para un territorio justo.</p>
+        <button onclick="location.href='#contacto'">Contactar</button>
+      </div>
+      <div class="card">
+        <img src="images/img3.jpg" alt="Ícono de arte kichwa representando cultura">
+        <h3>Preservación Cultural</h3>
+        <p>Rescatamos y difundimos los valores ancestrales de las comunidades kichwas.</p>
+        <button onclick="location.href='#contacto'">Contactar</button>
+      </div>
+      <div class="card">
+        <img src="images/img4.jpg" alt="Ícono de escudo representando derechos">
+        <h3>Defensa de Derechos</h3>
+        <p>Abogamos por los derechos humanos y colectivos de nuestras comunidades.</p>
+        <button onclick="location.href='#contacto'">Contactar</button>
+      </div>
+    </div>
+  </section>
+<!--
+  <section id="comunidad" class="testimonials">
+    <h2>Voces de Nuestra Comunidad</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <img src="https://via.placeholder.com/80?text=Miembro1" alt="Foto de miembro de la comunidad">
+        <p>"UCKAR ha transformado nuestra comunidad al preservar nuestras tradiciones y proteger nuestra selva."</p>
+        <p><strong>- Ana, líder kichwa</strong></p>
+      </div>
+      <div class="testimonial">
+        <img src="https://via.placeholder.com/80?text=Miembro2" alt="Foto de miembro de la comunidad">
+        <p>"Gracias a UCKAR, nuestros jóvenes están aprendiendo su idioma y cultura ancestral."</p>
+        <p><strong>- José, educador</strong></p>
+      </div>
+    </div>
+  </section>
+-->
+  <section id="contacto" class="highlights">
+    <h2>Contacto</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Información de Contacto</h3>
+        <p><strong>Dirección:</strong> Archidona, Napo, Ecuador</p>
+        <p><strong>Email:</strong> uckaroficial@hotmail.com</p>
+        <p><strong>Teléfono:</strong> +593 96 729 5365</p>
+        <button onclick="location.href='#inicio'">Volver al Inicio</button>
+      </div>
+      <div class="card">
+        <h3>Envíanos un Mensaje</h3>
+        <form>
+          <div style="margin-bottom: 15px;">
+            <input type="text" placeholder="Nombre completo" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+          </div>
+          <div style="margin-bottom: 15px;">
+            <input type="email" placeholder="Correo electrónico" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+          </div>
+          <div style="margin-bottom: 15px;">
+            <textarea placeholder="Tu mensaje" rows="4" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+          </div>
+          <button type="submit" class="hero-button" style="width: 100%;">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="contact-info">
+      <p>Unión de Comunidades Kichwas Amarun Rumi</p>
+      <p>Archidona, Napo, Ecuador</p>
+      <p>Email: uckaroficial@hotmail.com | Tel: +593 96 729 5365</p>
+    </div>
+    <!--
+    <div class="social-links">
+      <a href="#" aria-label="Facebook de UCKAR">Facebook</a>
+      <a href="#" aria-label="Twitter de UCKAR">Twitter</a>
+      <a href="#" aria-label="Instagram de UCKAR">Instagram</a>
+    </div>
+    -->
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.589515204735!2d-77.8112988!3d-0.9146535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d6f0e6b7c8b6b9%3A0x7f7e7e7e7e7e7e7e!2sArchidona%2C%20Ecuador!5e0!3m2!1ses!2sus!4v1634567890123" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" aria-label="Mapa de Archidona"></iframe>
+    </div>
+    <p>&copy; 2025 UCKAR. Todos los derechos reservados.</p>
+  </footer>
+
+  <a href="#inicio" class="back-to-top">↑</a>
+
+  <script>
+    // Placeholder para selector de idioma
+    document.querySelector('.lang-selector').addEventListener('change', (e) => {
+      alert(`Cambio de idioma a: ${e.target.value}`);
+      // Implementar lógica de cambio de idioma aquí
+    });
+    
+    // Añadir estilos a los botones dentro de las cards
+    document.querySelectorAll('.card button').forEach(button => {
+      button.style.background = 'var(--verde-selva)';
+      button.style.color = 'white';
+      button.style.padding = '10px 20px';
+      button.style.border = 'none';
+      button.style.borderRadius = '5px';
+      button.style.cursor = 'pointer';
+      button.style.transition = 'all 0.3s ease';
+      button.style.marginTop = '15px';
+      
+      button.addEventListener('mouseover', function() {
+        this.style.background = 'var(--amarillo-vital)';
+        this.style.color = 'var(--marron-tierra)';
+      });
+      
+      button.addEventListener('mouseout', function() {
+        this.style.background = 'var(--verde-selva)';
+        this.style.color = 'white';
+      });
+    });
+  </script>
+</body>
+</html>
